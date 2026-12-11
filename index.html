@@ -4,159 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Real Count Pilkades Kebondowo 2026</title>
-  <style>
-    :root {
-      --bg-page: #f8fafc;
-      --bg-card: #ffffff;
-      --border: #e2e8f0;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --c1-color: #059669;
-      --c2-color: #0284c7;
-      --c3-color: #d97706;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    .container { max-width: 1200px; width: 100%; margin: 0 auto; padding: 0 20px; }
-    
-    /* Header & Logo */
-    header {
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      padding: 14px 0;
-    }
-    .header-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .logo-group { display: flex; align-items: center; gap: 8px; }
-    .logo-img {
-      width: 44px; height: 44px; object-fit: contain;
-      border-radius: 8px; background: #fff; padding: 2px;
-      border: 1px solid var(--border);
-    }
-    .brand h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
-    .brand p { font-size: 12px; color: var(--text-muted); }
-    .header-actions { display: flex; align-items: center; gap: 10px; }
-    .badge-status {
-      font-size: 12px; font-weight: 600; color: var(--text-muted);
-      background: #f1f5f9; padding: 6px 14px; border-radius: 99px;
-    }
-    .btn-refresh {
-      background: var(--c1-color); color: #fff; border: none;
-      padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
-      cursor: pointer; display: flex; align-items: center; gap: 6px; transition: opacity 0.2s;
-    }
-    .btn-refresh:hover { opacity: 0.9; }
-    .spin { animation: spin 1s linear infinite; }
-    @keyframes spin { 100% { transform: rotate(360deg); } }
-
-    /* Main Layout */
-    main { flex: 1; padding: 28px 0; display: flex; flex-direction: column; gap: 24px; }
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 20px;
-      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
-    }
-    .alert-error {
-      display: none; background: #fff1f2; border: 1px solid #fecdd3;
-      color: #be123c; padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: 500;
-    }
-
-    /* Grid Statistik */
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .stat-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
-    .stat-val { font-size: 28px; font-weight: 800; margin: 4px 0; }
-    .stat-sub { font-size: 12px; color: var(--text-muted); }
-    .live-indicator { display: flex; align-items: center; gap: 8px; color: var(--c1-color); font-size: 12px; font-weight: 700; }
-    .dot-live { width: 9px; height: 9px; background: var(--c1-color); border-radius: 50%; display: inline-block; }
-
-    /* Grid Kandidat & Foto Profil Besar 3x4 */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
-    .kandidat-card { position: relative; transition: transform 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
-    .kandidat-card.unggul { border: 2px solid var(--c1-color); }
-    .badge-unggul {
-      position: absolute; top: 14px; right: 14px;
-      background: #d1fae5; color: #065f46; font-size: 11px; font-weight: 700;
-      padding: 4px 10px; border-radius: 99px; z-index: 2;
-    }
-    .kandidat-head { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
-    .avatar-wrap { position: relative; flex-shrink: 0; }
-    .avatar-img {
-      width: 120px;
-      height: 160px; /* Rasio 3x4 Besar (120 x 160 px) */
-      border-radius: 16px;
-      object-fit: cover;
-      object-position: top center;
-      border: 3px solid #f1f5f9;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-      background-color: #e2e8f0;
-      display: block;
-    }
-    .no-urut-badge {
-      position: absolute;
-      bottom: -8px;
-      right: -8px;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      color: #fff;
-      font-size: 15px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid #fff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
-    }
-    .kandidat-score { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 8px; }
-    .progress-bg { width: 100%; height: 10px; background: #f1f5f9; border-radius: 99px; overflow: hidden; }
-    .progress-fill { height: 100%; border-radius: 99px; transition: width 0.6s ease; }
-
-    /* Sebaran Kemenangan TPS */
-    .sebaran-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .sebaran-head { display: flex; justify-content: space-between; align-items: center; }
-    .tps-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-    .tps-tag {
-      font-size: 11px; font-weight: 700; padding: 3px 9px;
-      border-radius: 6px; color: #fff;
-    }
-    .tps-empty { font-size: 12px; color: var(--text-muted); font-style: italic; }
-
-    /* Grafik & Tabel */
-    .section-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
-    .section-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
-    .chart-box { position: relative; height: 260px; width: 100%; }
-    .table-card { padding: 0; overflow: hidden; }
-    .table-header { padding: 20px 20px 12px 20px; border-bottom: 1px solid var(--border); }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
-    th { background: #f8fafc; color: var(--text-muted); font-size: 11px; text-transform: uppercase; padding: 12px 16px; border-bottom: 1px solid var(--border); }
-    td { padding: 12px 16px; border-bottom: 1px solid #f1f5f9; }
-    tr:hover td { background: #f8fafc; }
-    .text-right { text-align: right; }
-    .font-bold { font-weight: 700; }
-    .dot-tps { display: inline-block; width: 7px; height: 7px; background: var(--c1-color); border-radius: 50%; margin-left: 6px; }
-
-    footer { background: var(--bg-card); border-top: 1px solid var(--border); padding: 16px 0; text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 24px; }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -217,6 +65,15 @@
       <div id="sebaran-grid" class="grid-3"></div>
     </div>
 
+    <!-- Badge Rincian Suara per TPS -->
+    <div class="card">
+      <div class="section-title">Rincian Data per TPS (TPS 001 - TPS 011)</div>
+      <div class="section-sub">Klik salah satu badge TPS di bawah untuk melihat rincian lengkap DPT, surat suara, dan perolehan suara</div>
+      <div id="tps-badge-list" class="tps-badge-grid">
+        <span style="font-size: 13px; color: #94a3b8;">Memuat daftar TPS...</span>
+      </div>
+    </div>
+
     <!-- Grafik Perbandingan -->
     <div class="card">
       <div class="section-title">Grafik Perbandingan Suara</div>
@@ -225,36 +82,21 @@
         <canvas id="chartSuara"></canvas>
       </div>
     </div>
-
-    <!-- Tabel Rincian TPS -->
-    <div class="card table-card">
-      <div class="table-header">
-        <div class="section-title">Rincian Suara per TPS (TPS 01 - TPS 11)</div>
-        <div class="section-sub" style="margin-bottom: 0;">Data langsung dari sheet "hitung"</div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>No</th>
-              <th>Nama TPS</th>
-              <th class="text-right">DPT</th>
-              <th class="text-right">Hadir</th>
-              <th id="th-c1" class="text-right" style="color: var(--c1-color);">Calon 01</th>
-              <th id="th-c2" class="text-right" style="color: var(--c2-color);">Calon 02</th>
-              <th id="th-c3" class="text-right" style="color: var(--c3-color);">Calon 03</th>
-              <th class="text-right">Sah</th>
-              <th class="text-right">Tidak Sah</th>
-              <th class="text-right">Waktu Input</th>
-            </tr>
-          </thead>
-          <tbody id="tabel-tps">
-            <tr><td colspan="10" style="text-align:center; padding: 24px; color: #94a3b8;">Memuat data TPS...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
   </main>
+
+  <!-- Modal Pop-Up Detail TPS -->
+  <div id="modal-tps" class="modal-overlay" onclick="tutupModalLuar(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-judul" style="font-size: 18px; font-weight: 800;">Detail TPS</h3>
+          <p id="modal-waktu" style="font-size: 12px; color: var(--text-muted);">Waktu Input: -</p>
+        </div>
+        <button class="modal-close" onclick="tutupModal()">✕</button>
+      </div>
+      <div id="modal-konten" class="modal-body"></div>
+    </div>
+  </div>
 
   <footer>
     <div class="container">
@@ -262,264 +104,6 @@
     </div>
   </footer>
 
-  <script>
-    const CHART_CDN = ["https:/", "cdn.jsdelivr.net", "npm", "chart.js"].join("/");
-    const SCRIPT_ID = "AKfycbze81XGwSjPh_t9f_XKtmafs1m7Vw7r-0-x_cV--WS4uQ1iHEwnhdPWtmGGxTbxpAUtGA";
-    const HOST_GAS = "script" + "." + "google" + "." + "com";
-    const URL_WEB_APP = ["https:/", HOST_GAS, "macros", "s", SCRIPT_ID, "exec"].join("/");
-
-    // =========================================================================
-    // SESUAIKAN NAMA & NAMA FILE FOTO CALON DI REPOSITORI GITHUB ANDA
-    // =========================================================================
-    const DATA_CALON = {
-      c1: { nama: "ERANI WIDAYANTI, S.Pd.", foto: "calon1.jpg" },
-      c2: { nama: "MUTAKIM", foto: "calon2.jpg" },
-      c3: { nama: "SUPRIYONO, SE", foto: "calon3.jpg" }
-    };
-    // =========================================================================
-
-    let chartObj = null;
-
-    const chartScript = document.createElement("script");
-    chartScript.src = CHART_CDN;
-    document.head.appendChild(chartScript);
-    function muatData(manual = false) {
-      if (manual) document.getElementById('icon-refresh').classList.add('spin');
-
-      const callbackName = "cbPilkades_" + Date.now();
-      const script = document.createElement("script");
-
-      const timeout = setTimeout(() => {
-        cleanup();
-        tampilkanError("Waktu koneksi habis (timeout). Periksa jaringan internet Anda.");
-      }, 12000);
-
-      function cleanup() {
-        clearTimeout(timeout);
-        document.getElementById('icon-refresh').classList.remove('spin');
-        delete window[callbackName];
-        if (script.parentNode) script.parentNode.removeChild(script);
-      }
-
-      window[callbackName] = function(res) {
-        cleanup();
-        if (res && res.status === "success" && Array.isArray(res.rows)) {
-          sembunyikanError();
-          prosesDanRender(res.rows);
-        } else {
-          tampilkanError("Gagal membaca data: " + (res && res.message ? res.message : "Format tidak valid."));
-        }
-      };
-
-      script.src = URL_WEB_APP + "?prefix=" + callbackName;
-      script.onerror = () => {
-        cleanup();
-        tampilkanError("Gagal terhubung ke server Google Apps Script.");
-      };
-      document.body.appendChild(script);
-    }
-
-    function buatAvatarCadangan(nama, warna) {
-      const inisial = nama.split(" ").map(n => n[0]).slice(0, 2).join("").toUpperCase();
-      const svg = '<svg xmlns="http://w3.org" width="120" height="160">' +
-        '<rect width="120" height="160" fill="' + warna + '"/>' +
-        '<text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="40" font-weight="bold">' + inisial + '</text>' +
-      '</svg>';
-      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-    }
-
-    function prosesDanRender(rows) {
-      document.getElementById('th-c1').innerText = DATA_CALON.c1.nama;
-      document.getElementById('th-c2').innerText = DATA_CALON.c2.nama;
-      document.getElementById('th-c3').innerText = DATA_CALON.c3.nama;
-
-      let totDPT = 0, totHadir = 0, totSah = 0, totTidakSah = 0;
-      let totC1 = 0, totC2 = 0, totC3 = 0;
-      let tpsMasuk = 0;
-      let htmlTabel = "";
-
-      // Penampung daftar TPS yang dimenangkan masing-masing calon
-      const menangTPS = { c1: [], c2: [], c3: [] };
-
-      rows.forEach((r, idx) => {
-        const no = r[0] || (idx + 1);
-        const namaTPS = r[1] ? r[1] : "TPS " + String(idx + 1).padStart(2, "0");
-        const dpt = Number(r[4]) || 0;
-        const hadir = Number(r[7]) || 0;
-        const sah = Number(r[12]) || 0;
-        const tidakSah = Number(r[13]) || 0;
-        const c1 = Number(r[15]) || 0;
-        const c2 = Number(r[16]) || 0;
-        const c3 = Number(r[17]) || 0;
-        const waktuRaw = r[18];
-
-        let waktuStr = "-";
-        if (waktuRaw !== "" && waktuRaw !== null && waktuRaw !== undefined) {
-          const d = new Date(waktuRaw);
-          waktuStr = !isNaN(d.getTime())
-            ? d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " WIB"
-            : String(waktuRaw);
-        }
-
-        totDPT += dpt;
-        totHadir += hadir;
-        totSah += sah;
-        totTidakSah += tidakSah;
-        totC1 += c1;
-        totC2 += c2;
-        totC3 += c3;
-
-        const sudahInput = (sah > 0 || tidakSah > 0 || c1 > 0 || c2 > 0 || c3 > 0);
-        if (sudahInput) {
-          tpsMasuk++;
-          // Cek pemenang mutlak di TPS ini (tidak imbang)
-          const maxTPS = Math.max(c1, c2, c3);
-          const jumlahPemenangTPS = [c1, c2, c3].filter(v => v === maxTPS).length;
-          if (maxTPS > 0 && jumlahPemenangTPS === 1) {
-            if (c1 === maxTPS) menangTPS.c1.push(namaTPS);
-            else if (c2 === maxTPS) menangTPS.c2.push(namaTPS);
-            else if (c3 === maxTPS) menangTPS.c3.push(namaTPS);
-          }
-        }
-
-        const dot = sudahInput ? '<span class="dot-tps" title="Data Masuk"></span>' : "";
-
-        htmlTabel += "<tr>" +
-          "<td>" + no + "</td>" +
-          "<td class='font-bold'>" + namaTPS + dot + "</td>" +
-          "<td class='text-right'>" + dpt.toLocaleString("id-ID") + "</td>" +
-          "<td class='text-right'>" + hadir.toLocaleString("id-ID") + "</td>" +
-          "<td class='text-right font-bold' style='color:var(--c1-color)'>" + c1.toLocaleString("id-ID") + "</td>" +
-          "<td class='text-right font-bold' style='color:var(--c2-color)'>" + c2.toLocaleString("id-ID") + "</td>" +
-          "<td class='text-right font-bold' style='color:var(--c3-color)'>" + c3.toLocaleString("id-ID") + "</td>" +
-          "<td class='text-right font-bold'>" + sah.toLocaleString("id-ID") + "</td>" +
-          "<td class='text-right' style='color:#64748b'>" + tidakSah.toLocaleString("id-ID") + "</td>" +
-          "<td class='text-right' style='color:#94a3b8; font-size:12px;'>" + waktuStr + "</td>" +
-        "</tr>";
-      });
-
-      document.getElementById("tabel-tps").innerHTML = htmlTabel;
-      document.getElementById("stat-sah").innerText = totSah.toLocaleString("id-ID");
-      document.getElementById("stat-tidaksah").innerText = "Tidak Sah: " + totTidakSah.toLocaleString("id-ID");
-
-      const persenHadir = totDPT > 0 ? ((totHadir / totDPT) * 100).toFixed(1) : 0;
-      document.getElementById("stat-partisipasi").innerText = persenHadir + "%";
-      document.getElementById("stat-hadir").innerText = totHadir.toLocaleString("id-ID") + " dari " + totDPT.toLocaleString("id-ID") + " DPT";
-      document.getElementById("stat-tps").innerText = tpsMasuk + " / " + rows.length;
-
-      const now = new Date();
-      document.getElementById("status-update").innerText = "Update: " + now.toLocaleTimeString("id-ID") + " WIB";
-
-      const kandidat = [
-        { key: "c1", no: "01", nama: DATA_CALON.c1.nama, foto: DATA_CALON.c1.foto, suara: totC1, warna: "#059669", tpsMenang: menangTPS.c1 },
-        { key: "c2", no: "02", nama: DATA_CALON.c2.nama, foto: DATA_CALON.c2.foto, suara: totC2, warna: "#0284c7", tpsMenang: menangTPS.c2 },
-        { key: "c3", no: "03", nama: DATA_CALON.c3.nama, foto: DATA_CALON.c3.foto, suara: totC3, warna: "#d97706", tpsMenang: menangTPS.c3 }
-      ];
-
-      const maxSuara = Math.max(...kandidat.map(k => k.suara));
-      const jumlahTertinggi = kandidat.filter(k => k.suara === maxSuara).length;
-      let htmlKartu = "";
-      let htmlSebaran = "";
-
-      kandidat.forEach(c => {
-        const persen = totSah > 0 ? ((c.suara / totSah) * 100).toFixed(1) : 0;
-        const unggul = c.suara > 0 && c.suara === maxSuara && jumlahTertinggi === 1;
-        const kelasUnggul = unggul ? "card kandidat-card unggul" : "card kandidat-card";
-        const badge = unggul ? '<span class="badge-unggul">Unggul Sementara</span>' : "";
-        const fallbackImg = buatAvatarCadangan(c.nama, c.warna);
-
-        // Render Kartu Utama Calon (Foto 120x160)
-        htmlKartu += '<div class="' + kelasUnggul + '">' +
-          badge +
-          '<div class="kandidat-head">' +
-            '<div class="avatar-wrap">' +
-              '<img src="' + c.foto + '" alt="' + c.nama + '" class="avatar-img" onerror="this.onerror=null;this.src=\'' + fallbackImg + '\'">' +
-              '<span class="no-urut-badge" style="background:' + c.warna + '">' + c.no + '</span>' +
-            '</div>' +
-            '<div>' +
-              '<div class="stat-label">Calon Kepala Desa</div>' +
-              '<h3 style="font-size:18px; font-weight:800; line-height:1.3; margin-top:2px;">' + c.nama + '</h3>' +
-            '</div>' +
-          '</div>' +
-          '<div>' +
-            '<div class="kandidat-score">' +
-              '<div>' +
-                '<div style="font-size:28px; font-weight:800;">' + c.suara.toLocaleString("id-ID") + '</div>' +
-                '<div class="stat-sub">Total Suara Sah</div>' +
-              '</div>' +
-              '<div style="font-size:22px; font-weight:800; color:' + c.warna + '">' + persen + '%</div>' +
-            '</div>' +
-            '<div class="progress-bg">' +
-              '<div class="progress-fill" style="width:' + persen + '%; background:' + c.warna + '"></div>' +
-            '</div>' +
-          '</div>' +
-        '</div>';
-
-        // Render Kartu Sebaran Kemenangan TPS
-        const daftarTags = c.tpsMenang.length > 0
-          ? c.tpsMenang.map(t => '<span class="tps-tag" style="background:' + c.warna + '">' + t + '</span>').join("")
-          : '<span class="tps-empty">Belum unggul di TPS manapun</span>';
-
-        htmlSebaran += '<div class="sebaran-box">' +
-          '<div class="sebaran-head">' +
-            '<span style="font-size:13px; font-weight:700; color:var(--text-main);">' + c.no + '. ' + c.nama + '</span>' +
-            '<span style="font-size:13px; font-weight:800; color:' + c.warna + ';">Menang di ' + c.tpsMenang.length + ' TPS</span>' +
-          '</div>' +
-          '<div class="tps-tags">' + daftarTags + '</div>' +
-        '</div>';
-      });
-
-      document.getElementById("kandidat-grid").innerHTML = htmlKartu;
-      document.getElementById("sebaran-grid").innerHTML = htmlSebaran;
-      updateGrafik(kandidat);
-    }
-
-    function updateGrafik(kandidat) {
-      if (typeof Chart === "undefined") return;
-      const ctx = document.getElementById("chartSuara").getContext("2d");
-      const labels = kandidat.map(k => k.no + " - " + k.nama);
-      const values = kandidat.map(k => k.suara);
-      const colors = kandidat.map(k => k.warna);
-
-      if (chartObj) {
-        chartObj.data.labels = labels;
-        chartObj.data.datasets[0].data = values;
-        chartObj.update();
-      } else {
-        chartObj = new Chart(ctx, {
-          type: "bar",
-          data: {
-            labels: labels,
-            datasets: [{ data: values, backgroundColor: colors, borderRadius: 8, barThickness: 48 }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: {
-              y: { beginAtZero: true, grid: { color: "#f1f5f9" } },
-              x: { grid: { display: false } }
-            }
-          }
-        });
-      }
-    }
-
-    function tampilkanError(pesan) {
-      const box = document.getElementById("alert-box");
-      box.innerText = pesan;
-      box.style.display = "block";
-      document.getElementById("status-update").innerText = "Terputus";
-    }
-
-    function sembunyikanError() {
-      document.getElementById("alert-box").style.display = "none";
-    }
-
-    window.onload = () => {
-      muatData();
-      setInterval(() => muatData(), 15000);
-    };
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
