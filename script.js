@@ -367,10 +367,15 @@ window.onload = () => {
 // DAFTAR PUTAR MUSIK (SESUAIKAN JUDUL & NAMA FILE MP3 DI GITHUB ANDA)
 // =========================================================================
 const DAFTAR_LAGU = [
-  { judul: "1. Jingle Pilkades Kebondowo", file: "lagu1.mp3" },
-  { judul: "2. Instrumen Gamelan Jawa", file: "lagu2.mp3" },
-  { judul: "3. Bagimu Negeri (Instrumen)", file: "lagu3.mp3" }
+  { judul: "1. Aku, Kamu dan Samudra", file: "Aku_Kamu_dan_Samudra.mp3" },
+  { judul: "2. Aku Lupa Aku Luka", file: "Aku_Lupa_Aku_Luka.mp3" },
+  { judul: "3. Jadilah Legenda", file: "Jadilah_Legenda.mp3" },
+  { judul: "4. Kenyataan Dalam Dunia Fantasi", file: "Kenyataan_Dalam_Dunia_Fantasi.mp3" },
+  { judul: "5. Kesepian Kita", file: "Kesepian_Kita.mp3" },
+  { judul: "6. Sunset Di Tanah Anarki", file: "Sunset_Di_Tanah_Anarki.mp3" },
+  { judul: "7. Berita Cuaca", file: "Berita_Cuaca.mp3" }
 ];
+
 
 let indexLaguAktif = 0;
 
