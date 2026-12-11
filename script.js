@@ -192,3 +192,174 @@ function prosesDanRender(rows) {
   document.getElementById("sebaran-grid").innerHTML = htmlSebaran;
   updateGrafik(kandidat);
 }
+function buatBarisCalon(nomor, nama, suara, persen, warna) {
+  const row = document.createElement("div");
+  row.className = "calon-mini-row";
+  row.style.borderLeft = "4px solid " + warna;
+
+  const kiri = document.createElement("div");
+  kiri.innerHTML = '<strong style="font-size:14px;">' + nomor + '. ' + nama + '</strong>';
+
+  const kanan = document.createElement("div");
+  kanan.style.textAlign = "right";
+  kanan.innerHTML = '<strong style="font-size:16px; color:' + warna + ';">' + suara.toLocaleString("id-ID") + '</strong> ' +
+                    '<small style="color:#64748b;">(' + persen + '%)</small>';
+
+  row.appendChild(kiri);
+  row.appendChild(kanan);
+  return row;
+}
+
+function buatKotakDetail(label, nilai, warnaTeks, warnaBg, warnaBorder) {
+  const item = document.createElement("div");
+  item.className = "detail-item";
+  if (warnaBg) item.style.background = warnaBg;
+  if (warnaBorder) item.style.borderColor = warnaBorder;
+
+  const span = document.createElement("span");
+  span.textContent = label;
+
+  const strong = document.createElement("strong");
+  strong.textContent = nilai.toLocaleString("id-ID");
+  if (warnaTeks) strong.style.color = warnaTeks;
+
+  item.appendChild(span);
+  item.appendChild(strong);
+  return item;
+}
+
+function bukaModalTPS(idx) {
+  const r = dataSemuaTPS[idx];
+  if (!r) return;
+
+  const namaTPS = r[1] ? r[1] : "TPS " + String(idx + 1).padStart(3, "0");
+  const dptL = Number(r[2]) || 0;
+  const dptP = Number(r[3]) || 0;
+  const dptJml = Number(r[4]) || 0;
+  const phpL = Number(r[5]) || 0;
+  const phpP = Number(r[6]) || 0;
+  const phpJml = Number(r[7]) || 0;
+  const ssTerima = Number(r[8]) || 0;
+  const ssRusak = Number(r[9]) || 0;
+  const ssSisa = Number(r[10]) || 0;
+  const ssPakai = Number(r[11]) || 0;
+  const sah = Number(r[12]) || 0;
+  const tidakSah = Number(r[13]) || 0;
+  const totalSuara = Number(r[14]) || 0;
+  const c1 = Number(r[15]) || 0;
+  const c2 = Number(r[16]) || 0;
+  const c3 = Number(r[17]) || 0;
+
+  document.getElementById("modal-judul").textContent = "Rincian Data " + namaTPS;
+  document.getElementById("modal-waktu").textContent = "Waktu Input: " + formatWaktu(r[18]);
+
+  const persenC1 = sah > 0 ? ((c1 / sah) * 100).toFixed(1) : 0;
+  const persenC2 = sah > 0 ? ((c2 / sah) * 100).toFixed(1) : 0;
+  const persenC3 = sah > 0 ? ((c3 / sah) * 100).toFixed(1) : 0;
+
+  const box = document.getElementById("modal-konten");
+  box.innerHTML = "";
+
+  // 1. Bagian Perolehan Suara Calon
+  const secCalon = document.createElement("div");
+  const titleCalon = document.createElement("div");
+  titleCalon.className = "modal-section-title";
+  titleCalon.textContent = "Perolehan Suara Calon";
+  secCalon.appendChild(titleCalon);
+  secCalon.appendChild(buatBarisCalon("01", DATA_CALON.c1.nama, c1, persenC1, "#059669"));
+  secCalon.appendChild(buatBarisCalon("02", DATA_CALON.c2.nama, c2, persenC2, "#0284c7"));
+  secCalon.appendChild(buatBarisCalon("03", DATA_CALON.c3.nama, c3, persenC3, "#d97706"));
+
+  // 2. Bagian Data Pemilih
+  const secPemilih = document.createElement("div");
+  const titlePemilih = document.createElement("div");
+  titlePemilih.className = "modal-section-title";
+  titlePemilih.textContent = "Data Pemilih (DPT & Pengguna Hak Pilih)";
+  const gridPemilih = document.createElement("div");
+  gridPemilih.className = "detail-grid";
+  gridPemilih.appendChild(buatKotakDetail("DPT Laki-laki", dptL));
+  gridPemilih.appendChild(buatKotakDetail("DPT Perempuan", dptP));
+  gridPemilih.appendChild(buatKotakDetail("Jumlah DPT", dptJml, null, "#f1f5f9"));
+  gridPemilih.appendChild(buatKotakDetail("Pengguna Hak Pilih (L)", phpL));
+  gridPemilih.appendChild(buatKotakDetail("Pengguna Hak Pilih (P)", phpP));
+  gridPemilih.appendChild(buatKotakDetail("Jumlah Pengguna Hak Pilih", phpJml, null, "#f1f5f9"));
+  secPemilih.appendChild(titlePemilih);
+  secPemilih.appendChild(gridPemilih);
+
+  // 3. Bagian Surat Suara & Klasifikasi
+  const secSurat = document.createElement("div");
+  const titleSurat = document.createElement("div");
+  titleSurat.className = "modal-section-title";
+  titleSurat.textContent = "Penggunaan Surat Suara & Klasifikasi Suara";
+  const gridSurat = document.createElement("div");
+  gridSurat.className = "detail-grid";
+  gridSurat.appendChild(buatKotakDetail("Surat Suara Diterima", ssTerima));
+  gridSurat.appendChild(buatKotakDetail("Surat Suara Rusak", ssRusak));
+  gridSurat.appendChild(buatKotakDetail("Tidak Terpakai", ssSisa));
+  gridSurat.appendChild(buatKotakDetail("Surat Suara Digunakan", ssPakai));
+  gridSurat.appendChild(buatKotakDetail("Suara Sah", sah, "#059669", "#ecfdf5", "#a7f3d0"));
+  gridSurat.appendChild(buatKotakDetail("Suara Tidak Sah", tidakSah, "#be123c", "#fff1f2", "#fecdd3"));
+  gridSurat.appendChild(buatKotakDetail("Suara Sah & Tidak Sah", totalSuara, null, "#f1f5f9"));
+  secSurat.appendChild(titleSurat);
+  secSurat.appendChild(gridSurat);
+
+  box.appendChild(secCalon);
+  box.appendChild(secPemilih);
+  box.appendChild(secSurat);
+  document.getElementById("modal-tps").classList.add("open");
+}
+
+function tutupModal() {
+  document.getElementById("modal-tps").classList.remove("open");
+}
+
+function tutupModalLuar(e) {
+  if (e.target.id === "modal-tps") tutupModal();
+}
+
+function updateGrafik(kandidat) {
+  if (typeof Chart === "undefined") return;
+  const ctx = document.getElementById("chartSuara").getContext("2d");
+  const labels = kandidat.map(k => k.no + " - " + k.nama);
+  const values = kandidat.map(k => k.suara);
+  const colors = kandidat.map(k => k.warna);
+
+  if (chartObj) {
+    chartObj.data.labels = labels;
+    chartObj.data.datasets[0].data = values;
+    chartObj.update();
+  } else {
+    chartObj = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: labels,
+        datasets: [{ data: values, backgroundColor: colors, borderRadius: 8, barThickness: 48 }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, grid: { color: "#f1f5f9" } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+  }
+}
+
+function tampilkanError(pesan) {
+  const box = document.getElementById("alert-box");
+  box.innerText = pesan;
+  box.style.display = "block";
+  document.getElementById("status-update").innerText = "Terputus";
+}
+
+function sembunyikanError() {
+  document.getElementById("alert-box").style.display = "none";
+}
+
+window.onload = () => {
+  muatData();
+  setInterval(() => muatData(), 15000);
+};
