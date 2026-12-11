@@ -80,25 +80,25 @@
     .live-indicator { display: flex; align-items: center; gap: 8px; color: var(--c1-color); font-size: 12px; font-weight: 700; }
     .dot-live { width: 9px; height: 9px; background: var(--c1-color); border-radius: 50%; display: inline-block; }
 
-    /* Grid Kandidat & Foto Profil */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
-    .kandidat-card { position: relative; transition: transform 0.2s; }
+    /* Grid Kandidat & Foto Profil Besar 3x4 */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+    .kandidat-card { position: relative; transition: transform 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
     .kandidat-card.unggul { border: 2px solid var(--c1-color); }
     .badge-unggul {
       position: absolute; top: 14px; right: 14px;
       background: #d1fae5; color: #065f46; font-size: 11px; font-weight: 700;
-      padding: 4px 10px; border-radius: 99px;
+      padding: 4px 10px; border-radius: 99px; z-index: 2;
     }
-    .kandidat-head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; padding-right: 10px; }
+    .kandidat-head { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
     .avatar-wrap { position: relative; flex-shrink: 0; }
     .avatar-img {
-      width: 96px;
-      height: 128px; /* Rasio 3x4 (96 x 128 px) */
-      border-radius: 14px; /* Sudut tumpul */
+      width: 120px;
+      height: 160px; /* Rasio 3x4 Besar (120 x 160 px) */
+      border-radius: 16px;
       object-fit: cover;
-      object-position: top center; /* Memastikan bagian kepala tidak terpotong */
+      object-position: top center;
       border: 3px solid #f1f5f9;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
       background-color: #e2e8f0;
       display: block;
     }
@@ -106,11 +106,11 @@
       position: absolute;
       bottom: -8px;
       right: -8px;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px; /* Sudut tumpul serasi dengan bingkai foto */
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       color: #fff;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -121,6 +121,24 @@
     .kandidat-score { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 8px; }
     .progress-bg { width: 100%; height: 10px; background: #f1f5f9; border-radius: 99px; overflow: hidden; }
     .progress-fill { height: 100%; border-radius: 99px; transition: width 0.6s ease; }
+
+    /* Sebaran Kemenangan TPS */
+    .sebaran-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sebaran-head { display: flex; justify-content: space-between; align-items: center; }
+    .tps-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .tps-tag {
+      font-size: 11px; font-weight: 700; padding: 3px 9px;
+      border-radius: 6px; color: #fff;
+    }
+    .tps-empty { font-size: 12px; color: var(--text-muted); font-style: italic; }
 
     /* Grafik & Tabel */
     .section-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
@@ -146,7 +164,6 @@
     <div class="container header-inner">
       <div class="brand">
         <div class="logo-group">
-          <!-- Logo Kabupaten Semarang & Logo Panitia -->
           <img src="logo-kabupaten.png" alt="Logo Kabupaten" class="logo-img" onerror="this.style.display='none'">
           <img src="logo-panitia.png" alt="Logo Panitia" class="logo-img" onerror="this.style.display='none'">
         </div>
@@ -190,8 +207,15 @@
       </div>
     </div>
 
-    <!-- Kartu Perolehan Calon -->
+    <!-- Kartu Perolehan Calon (Foto Besar 3x4) -->
     <div id="kandidat-grid" class="grid-3"></div>
+
+    <!-- Blok Sebaran Kemenangan TPS -->
+    <div class="card">
+      <div class="section-title">Sebaran Kemenangan per TPS</div>
+      <div class="section-sub">Jumlah dan daftar TPS di mana masing-masing calon memperoleh suara tertinggi</div>
+      <div id="sebaran-grid" class="grid-3"></div>
+    </div>
 
     <!-- Grafik Perbandingan -->
     <div class="card">
@@ -239,14 +263,13 @@
   </footer>
 
   <script>
-    // Merangkai URL library grafik & Apps Script agar tidak terpotong
     const CHART_CDN = ["https:/", "cdn.jsdelivr.net", "npm", "chart.js"].join("/");
     const SCRIPT_ID = "AKfycbze81XGwSjPh_t9f_XKtmafs1m7Vw7r-0-x_cV--WS4uQ1iHEwnhdPWtmGGxTbxpAUtGA";
     const HOST_GAS = "script" + "." + "google" + "." + "com";
     const URL_WEB_APP = ["https:/", HOST_GAS, "macros", "s", SCRIPT_ID, "exec"].join("/");
 
     // =========================================================================
-    // GANTI NAMA LENGKAP & NAMA FILE FOTO CALON DI SINI
+    // SESUAIKAN NAMA & NAMA FILE FOTO CALON DI REPOSITORI GITHUB ANDA
     // =========================================================================
     const DATA_CALON = {
       c1: { nama: "ERANI WIDAYANTI, S.Pd.", foto: "calon1.jpg" },
@@ -298,9 +321,9 @@
 
     function buatAvatarCadangan(nama, warna) {
       const inisial = nama.split(" ").map(n => n[0]).slice(0, 2).join("").toUpperCase();
-      const svg = '<svg xmlns="http://w3.org" width="100" height="100">' +
-        '<rect width="100" height="100" fill="' + warna + '"/>' +
-        '<text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="36" font-weight="bold">' + inisial + '</text>' +
+      const svg = '<svg xmlns="http://w3.org" width="120" height="160">' +
+        '<rect width="120" height="160" fill="' + warna + '"/>' +
+        '<text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="40" font-weight="bold">' + inisial + '</text>' +
       '</svg>';
       return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
     }
@@ -314,6 +337,9 @@
       let totC1 = 0, totC2 = 0, totC3 = 0;
       let tpsMasuk = 0;
       let htmlTabel = "";
+
+      // Penampung daftar TPS yang dimenangkan masing-masing calon
+      const menangTPS = { c1: [], c2: [], c3: [] };
 
       rows.forEach((r, idx) => {
         const no = r[0] || (idx + 1);
@@ -344,7 +370,17 @@
         totC3 += c3;
 
         const sudahInput = (sah > 0 || tidakSah > 0 || c1 > 0 || c2 > 0 || c3 > 0);
-        if (sudahInput) tpsMasuk++;
+        if (sudahInput) {
+          tpsMasuk++;
+          // Cek pemenang mutlak di TPS ini (tidak imbang)
+          const maxTPS = Math.max(c1, c2, c3);
+          const jumlahPemenangTPS = [c1, c2, c3].filter(v => v === maxTPS).length;
+          if (maxTPS > 0 && jumlahPemenangTPS === 1) {
+            if (c1 === maxTPS) menangTPS.c1.push(namaTPS);
+            else if (c2 === maxTPS) menangTPS.c2.push(namaTPS);
+            else if (c3 === maxTPS) menangTPS.c3.push(namaTPS);
+          }
+        }
 
         const dot = sudahInput ? '<span class="dot-tps" title="Data Masuk"></span>' : "";
 
@@ -375,14 +411,15 @@
       document.getElementById("status-update").innerText = "Update: " + now.toLocaleTimeString("id-ID") + " WIB";
 
       const kandidat = [
-        { no: "01", nama: DATA_CALON.c1.nama, foto: DATA_CALON.c1.foto, suara: totC1, warna: "#059669" },
-        { no: "02", nama: DATA_CALON.c2.nama, foto: DATA_CALON.c2.foto, suara: totC2, warna: "#0284c7" },
-        { no: "03", nama: DATA_CALON.c3.nama, foto: DATA_CALON.c3.foto, suara: totC3, warna: "#d97706" }
+        { key: "c1", no: "01", nama: DATA_CALON.c1.nama, foto: DATA_CALON.c1.foto, suara: totC1, warna: "#059669", tpsMenang: menangTPS.c1 },
+        { key: "c2", no: "02", nama: DATA_CALON.c2.nama, foto: DATA_CALON.c2.foto, suara: totC2, warna: "#0284c7", tpsMenang: menangTPS.c2 },
+        { key: "c3", no: "03", nama: DATA_CALON.c3.nama, foto: DATA_CALON.c3.foto, suara: totC3, warna: "#d97706", tpsMenang: menangTPS.c3 }
       ];
 
       const maxSuara = Math.max(...kandidat.map(k => k.suara));
       const jumlahTertinggi = kandidat.filter(k => k.suara === maxSuara).length;
       let htmlKartu = "";
+      let htmlSebaran = "";
 
       kandidat.forEach(c => {
         const persen = totSah > 0 ? ((c.suara / totSah) * 100).toFixed(1) : 0;
@@ -391,6 +428,7 @@
         const badge = unggul ? '<span class="badge-unggul">Unggul Sementara</span>' : "";
         const fallbackImg = buatAvatarCadangan(c.nama, c.warna);
 
+        // Render Kartu Utama Calon (Foto 120x160)
         htmlKartu += '<div class="' + kelasUnggul + '">' +
           badge +
           '<div class="kandidat-head">' +
@@ -400,23 +438,39 @@
             '</div>' +
             '<div>' +
               '<div class="stat-label">Calon Kepala Desa</div>' +
-              '<h3 style="font-size:17px; font-weight:700; line-height:1.3;">' + c.nama + '</h3>' +
+              '<h3 style="font-size:18px; font-weight:800; line-height:1.3; margin-top:2px;">' + c.nama + '</h3>' +
             '</div>' +
           '</div>' +
-          '<div class="kandidat-score">' +
-            '<div>' +
-              '<div style="font-size:26px; font-weight:800;">' + c.suara.toLocaleString("id-ID") + '</div>' +
-              '<div class="stat-sub">Total Suara Sah</div>' +
+          '<div>' +
+            '<div class="kandidat-score">' +
+              '<div>' +
+                '<div style="font-size:28px; font-weight:800;">' + c.suara.toLocaleString("id-ID") + '</div>' +
+                '<div class="stat-sub">Total Suara Sah</div>' +
+              '</div>' +
+              '<div style="font-size:22px; font-weight:800; color:' + c.warna + '">' + persen + '%</div>' +
             '</div>' +
-            '<div style="font-size:20px; font-weight:800; color:' + c.warna + '">' + persen + '%</div>' +
+            '<div class="progress-bg">' +
+              '<div class="progress-fill" style="width:' + persen + '%; background:' + c.warna + '"></div>' +
+            '</div>' +
           '</div>' +
-          '<div class="progress-bg">' +
-            '<div class="progress-fill" style="width:' + persen + '%; background:' + c.warna + '"></div>' +
+        '</div>';
+
+        // Render Kartu Sebaran Kemenangan TPS
+        const daftarTags = c.tpsMenang.length > 0
+          ? c.tpsMenang.map(t => '<span class="tps-tag" style="background:' + c.warna + '">' + t + '</span>').join("")
+          : '<span class="tps-empty">Belum unggul di TPS manapun</span>';
+
+        htmlSebaran += '<div class="sebaran-box">' +
+          '<div class="sebaran-head">' +
+            '<span style="font-size:13px; font-weight:700; color:var(--text-main);">' + c.no + '. ' + c.nama + '</span>' +
+            '<span style="font-size:13px; font-weight:800; color:' + c.warna + ';">Menang di ' + c.tpsMenang.length + ' TPS</span>' +
           '</div>' +
+          '<div class="tps-tags">' + daftarTags + '</div>' +
         '</div>';
       });
 
       document.getElementById("kandidat-grid").innerHTML = htmlKartu;
+      document.getElementById("sebaran-grid").innerHTML = htmlSebaran;
       updateGrafik(kandidat);
     }
 
