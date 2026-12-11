@@ -363,3 +363,82 @@ window.onload = () => {
   muatData();
   setInterval(() => muatData(), 15000);
 };
+// =========================================================================
+// DAFTAR PUTAR MUSIK (SESUAIKAN JUDUL & NAMA FILE MP3 DI GITHUB ANDA)
+// =========================================================================
+const DAFTAR_LAGU = [
+  { judul: "1. Jingle Pilkades Kebondowo", file: "lagu1.mp3" },
+  { judul: "2. Instrumen Gamelan Jawa", file: "lagu2.mp3" },
+  { judul: "3. Bagimu Negeri (Instrumen)", file: "lagu3.mp3" }
+];
+
+let indexLaguAktif = 0;
+
+function inisialisasiPlaylist() {
+  const select = document.getElementById("playlist-select");
+  const audio = document.getElementById("bg-music");
+  if (!select || !audio || DAFTAR_LAGU.length === 0) return;
+
+  select.innerHTML = "";
+  DAFTAR_LAGU.forEach((lagu, idx) => {
+    const opt = document.createElement("option");
+    opt.value = idx;
+    opt.textContent = lagu.judul;
+    select.appendChild(opt);
+  });
+
+  audio.src = DAFTAR_LAGU[0].file;
+  audio.volume = 0.5;
+
+  // Otomatis lanjut ke lagu berikutnya saat satu lagu selesai
+  audio.addEventListener("ended", () => {
+    laguBerikutnya();
+  });
+}
+
+function toggleMusik() {
+  const audio = document.getElementById("bg-music");
+  const box = document.querySelector(".music-player-box");
+  const ikon = document.getElementById("icon-musik");
+  if (!audio) return;
+
+  if (audio.paused) {
+    audio.play().then(() => {
+      box.classList.add("playing");
+      ikon.textContent = "⏸️";
+    }).catch(() => {
+      tampilkanError("File audio '" + DAFTAR_LAGU[indexLaguAktif].file + "' belum tersedia.");
+    });
+  } else {
+    audio.pause();
+    box.classList.remove("playing");
+    ikon.textContent = "▶️";
+  }
+}
+
+function pilihLagu(idx) {
+  const audio = document.getElementById("bg-music");
+  const box = document.querySelector(".music-player-box");
+  const ikon = document.getElementById("icon-musik");
+  indexLaguAktif = Number(idx);
+
+  audio.src = DAFTAR_LAGU[indexLaguAktif].file;
+  audio.play().then(() => {
+    sembunyikanError();
+    box.classList.add("playing");
+    ikon.textContent = "⏸️";
+  }).catch(() => {
+    box.classList.remove("playing");
+    ikon.textContent = "▶️";
+    tampilkanError("File audio '" + DAFTAR_LAGU[indexLaguAktif].file + "' belum tersedia.");
+  });
+}
+
+function laguBerikutnya() {
+  const nextIdx = (indexLaguAktif + 1) % DAFTAR_LAGU.length;
+  document.getElementById("playlist-select").value = nextIdx;
+  pilihLagu(nextIdx);
+}
+
+// Jalankan inisialisasi playlist saat halaman dibuka
+document.addEventListener("DOMContentLoaded", inisialisasiPlaylist);
