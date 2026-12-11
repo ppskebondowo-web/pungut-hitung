@@ -366,6 +366,8 @@ window.onload = () => {
 // =========================================================================
 // DAFTAR PUTAR MUSIK (SESUAIKAN JUDUL & NAMA FILE MP3 DI GITHUB ANDA)
 // =========================================================================
+const BASE_AUDIO_URL = ["https:/", "ppskebondowo-web.github.io", "pungut-hitung"].join("/") + "/";
+
 const DAFTAR_LAGU = [
   { judul: "1. Aku, Kamu dan Samudra", file: "Aku_Kamu_dan_Samudra.mp3" },
   { judul: "2. Aku Lupa Aku Luka", file: "Aku_Lupa_Aku_Luka.mp3" },
@@ -391,10 +393,9 @@ function inisialisasiPlaylist() {
     select.appendChild(opt);
   });
 
-  audio.src = DAFTAR_LAGU[0].file;
-  audio.volume = 0.5;
+  audio.src = BASE_AUDIO_URL + DAFTAR_LAGU[0].file;
+  audio.volume = 0.6;
 
-  // Otomatis lanjut ke lagu berikutnya saat satu lagu selesai
   audio.addEventListener("ended", () => {
     laguBerikutnya();
   });
@@ -407,15 +408,14 @@ function toggleMusik() {
   if (!audio) return;
 
   if (audio.paused) {
-    if (!audio.src || audio.src === window.location.href) {
-      audio.src = DAFTAR_LAGU[indexLaguAktif].file;
+    if (!audio.src || !audio.src.includes(".mp3")) {
+      audio.src = BASE_AUDIO_URL + DAFTAR_LAGU[indexLaguAktif].file;
     }
     audio.play().then(() => {
       box.classList.add("playing");
       ikon.textContent = "⏸️";
     }).catch(err => {
-      console.error("Audio error:", err);
-      alert("Gagal memutar lagu: " + DAFTAR_LAGU[indexLaguAktif].file + ". Pastikan browser mengizinkan audio atau lakukan Ctrl+F5.");
+      alert("Browser tidak dapat memutar file: " + DAFTAR_LAGU[indexLaguAktif].file + "\n\nPenyebab: " + err.message);
     });
   } else {
     audio.pause();
@@ -430,7 +430,7 @@ function pilihLagu(idx) {
   const ikon = document.getElementById("icon-musik");
   indexLaguAktif = Number(idx);
 
-  audio.src = DAFTAR_LAGU[indexLaguAktif].file;
+  audio.src = BASE_AUDIO_URL + DAFTAR_LAGU[indexLaguAktif].file;
   audio.load();
   audio.play().then(() => {
     box.classList.add("playing");
@@ -438,16 +438,22 @@ function pilihLagu(idx) {
   }).catch(err => {
     box.classList.remove("playing");
     ikon.textContent = "▶️";
-    console.error("Audio error:", err);
+    alert("Gagal memutar: " + DAFTAR_LAGU[indexLaguAktif].file + "\n\nDetail: " + err.message);
   });
 }
-
 
 function laguBerikutnya() {
   const nextIdx = (indexLaguAktif + 1) % DAFTAR_LAGU.length;
   document.getElementById("playlist-select").value = nextIdx;
   pilihLagu(nextIdx);
 }
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", inisialisasiPlaylist);
+} else {
+  inisialisasiPlaylist();
+}
+
 
 // Jalankan inisialisasi playlist saat halaman dibuka
 document.addEventListener("DOMContentLoaded", inisialisasiPlaylist);
