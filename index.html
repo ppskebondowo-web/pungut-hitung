@@ -4,126 +4,218 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Real Count Pilkades Kebondowo 2026</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <script src="https://tailwindcss.com"></script>
-  <script src="https://jsdelivr.net"></script>
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #0f172a; }
-    .shadow-soft { box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05); }
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --c1-color: #059669;
+      --c2-color: #0284c7;
+      --c3-color: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .container { max-width: 1200px; width: 100%; margin: 0 auto; padding: 0 20px; }
+    
+    /* Header */
+    header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 16px 0;
+    }
+    .header-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: var(--c1-color); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .brand h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+    .brand p { font-size: 12px; color: var(--text-muted); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .badge-status {
+      font-size: 12px; font-weight: 600; color: var(--text-muted);
+      background: #f1f5f9; padding: 6px 14px; border-radius: 99px;
+    }
+    .btn-refresh {
+      background: var(--c1-color); color: #fff; border: none;
+      padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      cursor: pointer; display: flex; align-items: center; gap: 6px; transition: opacity 0.2s;
+    }
+    .btn-refresh:hover { opacity: 0.9; }
+    .spin { animation: spin 1s linear infinite; }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    /* Main Layout */
+    main { flex: 1; padding: 28px 0; display: flex; flex-direction: column; gap: 24px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+    }
+    .alert-error {
+      display: none; background: #fff1f2; border: 1px solid #fecdd3;
+      color: #be123c; padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: 500;
+    }
+
+    /* Grid Statistik */
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .stat-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
+    .stat-val { font-size: 28px; font-weight: 800; margin: 4px 0; }
+    .stat-sub { font-size: 12px; color: var(--text-muted); }
+    .live-indicator { display: flex; align-items: center; gap: 8px; color: var(--c1-color); font-size: 12px; font-weight: 700; }
+    .dot-live { width: 9px; height: 9px; background: var(--c1-color); border-radius: 50%; display: inline-block; }
+
+    /* Grid Kandidat */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .kandidat-card { position: relative; transition: transform 0.2s; }
+    .kandidat-card.unggul { border: 2px solid var(--c1-color); }
+    .badge-unggul {
+      position: absolute; top: 16px; right: 16px;
+      background: #d1fae5; color: #065f46; font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 99px;
+    }
+    .kandidat-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .no-urut {
+      width: 48px; height: 48px; border-radius: 12px; color: #fff;
+      font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    }
+    .kandidat-score { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 8px; }
+    .progress-bg { width: 100%; height: 10px; background: #f1f5f9; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 99px; transition: width 0.6s ease; }
+
+    /* Grafik & Tabel */
+    .section-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .section-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
+    .chart-box { position: relative; height: 260px; width: 100%; }
+    .table-card { padding: 0; overflow: hidden; }
+    .table-header { padding: 20px 20px 12px 20px; border-bottom: 1px solid var(--border); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    th { background: #f8fafc; color: var(--text-muted); font-size: 11px; text-transform: uppercase; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    td { padding: 12px 16px; border-bottom: 1px solid #f1f5f9; }
+    tr:hover td { background: #f8fafc; }
+    .text-right { text-align: right; }
+    .font-bold { font-weight: 700; }
+    .dot-tps { display: inline-block; width: 7px; height: 7px; background: var(--c1-color); border-radius: 50%; margin-left: 6px; }
+
+    footer { background: var(--bg-card); border-top: 1px solid var(--border); padding: 16px 0; text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 24px; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between">
+<body>
 
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
-          🗳️
-        </div>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon">🗳️</div>
         <div>
-          <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">PILKADES KEBONDOWO 2026</h1>
-          <p class="text-xs text-slate-500">Rekapitulasi Perolehan Suara Real-Time (11 TPS)</p>
+          <h1>PILKADES KEBONDOWO 2026</h1>
+          <p>Rekapitulasi Perolehan Suara Real-Time (11 TPS)</p>
         </div>
       </div>
-
-      <div class="flex items-center gap-3">
-        <span id="status-update" class="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full">
-          Menghubungkan...
-        </span>
-        <button onclick="muatData(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm">
-          <svg id="icon-refresh" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-          </svg>
-          Refresh
+      <div class="header-actions">
+        <span id="status-update" class="badge-status">Menghubungkan...</span>
+        <button onclick="muatData(true)" class="btn-refresh">
+          <span id="icon-refresh">↻</span> Refresh
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 flex-grow space-y-8">
+  <main class="container">
+    <div id="alert-box" class="alert-error"></div>
 
-    <div id="alert-box" class="hidden bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 rounded-xl text-sm"></div>
-
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-soft">
-        <p class="text-xs font-semibold text-slate-400 uppercase">Total Suara Sah</p>
-        <h2 id="stat-sah" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0</h2>
-        <p id="stat-tidaksah" class="text-xs text-slate-500 mt-1">Tidak Sah: 0</p>
+    <!-- Statistik Utama -->
+    <div class="grid-4">
+      <div class="card">
+        <div class="stat-label">Total Suara Sah</div>
+        <div id="stat-sah" class="stat-val" style="color: var(--c1-color);">0</div>
+        <div id="stat-tidaksah" class="stat-sub">Tidak Sah: 0</div>
       </div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-soft">
-        <p class="text-xs font-semibold text-slate-400 uppercase">Partisipasi Pemilih</p>
-        <h2 id="stat-partisipasi" class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">0%</h2>
-        <p id="stat-hadir" class="text-xs text-slate-500 mt-1">0 dari 0 DPT</p>
+      <div class="card">
+        <div class="stat-label">Partisipasi Pemilih</div>
+        <div id="stat-partisipasi" class="stat-val">0%</div>
+        <div id="stat-hadir" class="stat-sub">0 dari 0 DPT</div>
       </div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-soft">
-        <p class="text-xs font-semibold text-slate-400 uppercase">TPS Masuk</p>
-        <h2 id="stat-tps" class="text-2xl sm:text-3xl font-extrabold text-sky-600 mt-1">0 / 11</h2>
-        <p class="text-xs text-slate-500 mt-1">Data terverifikasi</p>
+      <div class="card">
+        <div class="stat-label">TPS Masuk</div>
+        <div id="stat-tps" class="stat-val" style="color: var(--c2-color);">0 / 11</div>
+        <div class="stat-sub">Data terverifikasi</div>
       </div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-soft flex flex-col justify-center">
-        <div class="flex items-center gap-2 text-emerald-700">
-          <span class="relative flex h-2.5 w-2.5">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-          </span>
-          <span class="text-xs font-bold uppercase tracking-wide">Live Auto-Sync</span>
-        </div>
-        <p class="text-xs text-slate-500 mt-1.5">Pembaruan otomatis setiap 15 detik.</p>
+      <div class="card" style="display: flex; flex-direction: column; justify-content: center;">
+        <div class="live-indicator"><span class="dot-live"></span> LIVE AUTO-SYNC</div>
+        <div class="stat-sub" style="margin-top: 6px;">Pembaruan otomatis setiap 15 detik dari Google Sheets.</div>
       </div>
     </div>
 
-    <div id="kandidat-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    <!-- Kartu Perolehan Calon -->
+    <div id="kandidat-grid" class="grid-3"></div>
 
-    <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft">
-      <h3 class="text-base font-bold text-slate-800 mb-4">Grafik Perbandingan Suara</h3>
-      <div class="relative h-64 w-full">
+    <!-- Grafik Perbandingan -->
+    <div class="card">
+      <div class="section-title">Grafik Perbandingan Suara</div>
+      <div class="section-sub">Akumulasi perolehan suara sah seluruh TPS</div>
+      <div class="chart-box">
         <canvas id="chartSuara"></canvas>
       </div>
     </div>
 
-    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-hidden">
-      <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-        <div>
-          <h3 class="text-base font-bold text-slate-800">Rincian Suara per TPS (TPS 01 - TPS 11)</h3>
-          <p class="text-xs text-slate-500">Sumber data langsung dari Google Sheets</p>
-        </div>
+    <!-- Tabel Rincian TPS -->
+    <div class="card table-card">
+      <div class="table-header">
+        <div class="section-title">Rincian Suara per TPS (TPS 01 - TPS 11)</div>
+        <div class="section-sub" style="margin-bottom: 0;">Data langsung dari sheet "hitung"</div>
       </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-sm">
+      <div class="table-wrap">
+        <table>
           <thead>
-            <tr class="bg-slate-50 text-slate-500 text-xs uppercase border-b border-slate-200">
-              <th class="py-3.5 px-4 font-semibold">No</th>
-              <th class="py-3.5 px-4 font-semibold">Nama TPS</th>
-              <th class="py-3.5 px-4 font-semibold text-right">DPT</th>
-              <th class="py-3.5 px-4 font-semibold text-right">Hadir</th>
-              <th id="th-c1" class="py-3.5 px-4 font-semibold text-right text-emerald-700">Calon 01</th>
-              <th id="th-c2" class="py-3.5 px-4 font-semibold text-right text-sky-700">Calon 02</th>
-              <th id="th-c3" class="py-3.5 px-4 font-semibold text-right text-amber-700">Calon 03</th>
-              <th class="py-3.5 px-4 font-semibold text-right">Sah</th>
-              <th class="py-3.5 px-4 font-semibold text-right">Tidak Sah</th>
-              <th class="py-3.5 px-4 font-semibold text-right">Waktu Input</th>
+            <tr>
+              <th>No</th>
+              <th>Nama TPS</th>
+              <th class="text-right">DPT</th>
+              <th class="text-right">Hadir</th>
+              <th id="th-c1" class="text-right" style="color: var(--c1-color);">Calon 01</th>
+              <th id="th-c2" class="text-right" style="color: var(--c2-color);">Calon 02</th>
+              <th id="th-c3" class="text-right" style="color: var(--c3-color);">Calon 03</th>
+              <th class="text-right">Sah</th>
+              <th class="text-right">Tidak Sah</th>
+              <th class="text-right">Waktu Input</th>
             </tr>
           </thead>
-          <tbody id="tabel-tps" class="divide-y divide-slate-100 text-slate-700">
-            <tr><td colspan="10" class="py-8 text-center text-slate-400">Memuat data TPS...</td></tr>
+          <tbody id="tabel-tps">
+            <tr><td colspan="10" style="text-align:center; padding: 24px; color: #94a3b8;">Memuat data TPS...</td></tr>
           </tbody>
         </table>
       </div>
     </div>
-
   </main>
 
-  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
-    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-400">
+  <footer>
+    <div class="container">
       Panitia Pemilihan Kepala Desa Kebondowo 2026 • Sistem Informasi Rekapitulasi Suara
     </div>
   </footer>
-  <script>
-    const SCRIPT_ID = "AKfycbze81XGwSjPh_t9f_XKtmafs1m7Vw7r-0-x_cV--WS4uQ1iHEwnhdPWtmGGxTbxpAUtGA";
-    const URL_WEB_APP = "https://google.com" + SCRIPT_ID + "/exec";
 
+  <script>
+    // Merangkai URL library grafik & Apps Script agar tidak terpotong
+    const CHART_CDN = ["https:/", "cdn.jsdelivr.net", "npm", "chart.js"].join("/");
+    const SCRIPT_ID = "AKfycbze81XGwSjPh_t9f_XKtmafs1m7Vw7r-0-x_cV--WS4uQ1iHEwnhdPWtmGGxTbxpAUtGA";
+    const URL_WEB_APP = ["https:/", "https://google.com", "macros", "s", SCRIPT_ID, "exec"].join("/");
+
+    // Ganti nama calon di sini
     const NAMA_CALON = {
       c1: "Calon 01",
       c2: "Calon 02",
@@ -132,38 +224,42 @@
 
     let chartObj = null;
 
+    // Muat Chart.js secara dinamis
+    const chartScript = document.createElement("script");
+    chartScript.src = CHART_CDN;
+    document.head.appendChild(chartScript);
     function muatData(manual = false) {
-      if (manual) document.getElementById('icon-refresh').classList.add('animate-spin');
+      if (manual) document.getElementById('icon-refresh').classList.add('spin');
 
       const callbackName = "cbPilkades_" + Date.now();
       const script = document.createElement("script");
-      
+
       const timeout = setTimeout(() => {
         cleanup();
-        tampilkanError("Waktu koneksi habis. Periksa koneksi internet Anda.");
-      }, 10000);
+        tampilkanError("Waktu koneksi habis (timeout). Periksa jaringan internet Anda.");
+      }, 12000);
 
       function cleanup() {
         clearTimeout(timeout);
-        document.getElementById('icon-refresh').classList.remove('animate-spin');
+        document.getElementById('icon-refresh').classList.remove('spin');
         delete window[callbackName];
         if (script.parentNode) script.parentNode.removeChild(script);
       }
 
       window[callbackName] = function(res) {
         cleanup();
-        if (res && res.status === "success") {
+        if (res && res.status === "success" && Array.isArray(res.rows)) {
           sembunyikanError();
           prosesDanRender(res.rows);
         } else {
-          tampilkanError("Error dari server: " + (res ? res.message : "Format data tidak sesuai."));
+          tampilkanError("Gagal membaca data: " + (res && res.message ? res.message : "Format tidak valid."));
         }
       };
 
       script.src = URL_WEB_APP + "?prefix=" + callbackName;
       script.onerror = () => {
         cleanup();
-        tampilkanError("Gagal memuat data dari Google Apps Script.");
+        tampilkanError("Gagal terhubung ke server Google Apps Script.");
       };
       document.body.appendChild(script);
     }
@@ -176,13 +272,11 @@
       let totDPT = 0, totHadir = 0, totSah = 0, totTidakSah = 0;
       let totC1 = 0, totC2 = 0, totC3 = 0;
       let tpsMasuk = 0;
-
-      const tbody = document.getElementById('tabel-tps');
-      let htmlTabel = '';
+      let htmlTabel = "";
 
       rows.forEach((r, idx) => {
         const no = r[0] || (idx + 1);
-        const namaTPS = r[1] ? r[1] : "TPS " + String(idx + 1).padStart(2, '0');
+        const namaTPS = r[1] ? r[1] : "TPS " + String(idx + 1).padStart(2, "0");
         const dpt = Number(r[4]) || 0;
         const hadir = Number(r[7]) || 0;
         const sah = Number(r[12]) || 0;
@@ -192,11 +286,11 @@
         const c3 = Number(r[17]) || 0;
         const waktuRaw = r[18];
 
-        let waktuStr = '-';
+        let waktuStr = "-";
         if (waktuRaw !== "" && waktuRaw !== null && waktuRaw !== undefined) {
           const d = new Date(waktuRaw);
-          waktuStr = !isNaN(d.getTime()) 
-            ? d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB'
+          waktuStr = !isNaN(d.getTime())
+            ? d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " WIB"
             : String(waktuRaw);
         }
 
@@ -211,82 +305,79 @@
         const sudahInput = (sah > 0 || tidakSah > 0 || c1 > 0 || c2 > 0 || c3 > 0);
         if (sudahInput) tpsMasuk++;
 
-        const dotStatus = sudahInput 
-          ? '<span class="ml-1.5 inline-block w-2 h-2 rounded-full bg-emerald-500" title="Data Masuk"></span>' 
-          : '';
+        const dot = sudahInput ? '<span class="dot-tps" title="Data Masuk"></span>' : "";
 
-        htmlTabel += '<tr class="hover:bg-slate-50/80 transition">' +
-          '<td class="py-3 px-4 font-medium text-slate-500">' + no + '</td>' +
-          '<td class="py-3 px-4 font-semibold text-slate-900">' + namaTPS + dotStatus + '</td>' +
-          '<td class="py-3 px-4 text-right">' + dpt.toLocaleString('id-ID') + '</td>' +
-          '<td class="py-3 px-4 text-right">' + hadir.toLocaleString('id-ID') + '</td>' +
-          '<td class="py-3 px-4 text-right font-bold text-emerald-700">' + c1.toLocaleString('id-ID') + '</td>' +
-          '<td class="py-3 px-4 text-right font-bold text-sky-700">' + c2.toLocaleString('id-ID') + '</td>' +
-          '<td class="py-3 px-4 text-right font-bold text-amber-700">' + c3.toLocaleString('id-ID') + '</td>' +
-          '<td class="py-3 px-4 text-right font-semibold">' + sah.toLocaleString('id-ID') + '</td>' +
-          '<td class="py-3 px-4 text-right text-slate-500">' + tidakSah.toLocaleString('id-ID') + '</td>' +
-          '<td class="py-3 px-4 text-right text-xs text-slate-400">' + waktuStr + '</td>' +
-        '</tr>';
+        htmlTabel += "<tr>" +
+          "<td>" + no + "</td>" +
+          "<td class='font-bold'>" + namaTPS + dot + "</td>" +
+          "<td class='text-right'>" + dpt.toLocaleString("id-ID") + "</td>" +
+          "<td class='text-right'>" + hadir.toLocaleString("id-ID") + "</td>" +
+          "<td class='text-right font-bold' style='color:var(--c1-color)'>" + c1.toLocaleString("id-ID") + "</td>" +
+          "<td class='text-right font-bold' style='color:var(--c2-color)'>" + c2.toLocaleString("id-ID") + "</td>" +
+          "<td class='text-right font-bold' style='color:var(--c3-color)'>" + c3.toLocaleString("id-ID") + "</td>" +
+          "<td class='text-right font-bold'>" + sah.toLocaleString("id-ID") + "</td>" +
+          "<td class='text-right' style='color:#64748b'>" + tidakSah.toLocaleString("id-ID") + "</td>" +
+          "<td class='text-right' style='color:#94a3b8; font-size:12px;'>" + waktuStr + "</td>" +
+        "</tr>";
       });
 
-      tbody.innerHTML = htmlTabel;
+      document.getElementById("tabel-tps").innerHTML = htmlTabel;
+      document.getElementById("stat-sah").innerText = totSah.toLocaleString("id-ID");
+      document.getElementById("stat-tidaksah").innerText = "Tidak Sah: " + totTidakSah.toLocaleString("id-ID");
 
-      document.getElementById('stat-sah').innerText = totSah.toLocaleString('id-ID');
-      document.getElementById('stat-tidaksah').innerText = 'Tidak Sah: ' + totTidakSah.toLocaleString('id-ID');
       const persenHadir = totDPT > 0 ? ((totHadir / totDPT) * 100).toFixed(1) : 0;
-      document.getElementById('stat-partisipasi').innerText = persenHadir + '%';
-      document.getElementById('stat-hadir').innerText = totHadir.toLocaleString('id-ID') + ' dari ' + totDPT.toLocaleString('id-ID') + ' DPT';
-      document.getElementById('stat-tps').innerText = tpsMasuk + ' / ' + rows.length;
+      document.getElementById("stat-partisipasi").innerText = persenHadir + "%";
+      document.getElementById("stat-hadir").innerText = totHadir.toLocaleString("id-ID") + " dari " + totDPT.toLocaleString("id-ID") + " DPT";
+      document.getElementById("stat-tps").innerText = tpsMasuk + " / " + rows.length;
 
       const now = new Date();
-      document.getElementById('status-update').innerText = 'Update: ' + now.toLocaleTimeString('id-ID') + ' WIB';
+      document.getElementById("status-update").innerText = "Update: " + now.toLocaleTimeString("id-ID") + " WIB";
 
       const kandidat = [
-        { no: '01', nama: NAMA_CALON.c1, suara: totC1, warna: '#059669' },
-        { no: '02', nama: NAMA_CALON.c2, suara: totC2, warna: '#0284c7' },
-        { no: '03', nama: NAMA_CALON.c3, suara: totC3, warna: '#d97706' }
+        { no: "01", nama: NAMA_CALON.c1, suara: totC1, warna: "#059669" },
+        { no: "02", nama: NAMA_CALON.c2, suara: totC2, warna: "#0284c7" },
+        { no: "03", nama: NAMA_CALON.c3, suara: totC3, warna: "#d97706" }
       ];
 
       const maxSuara = Math.max(...kandidat.map(k => k.suara));
-      const grid = document.getElementById('kandidat-grid');
-      let htmlKartu = '';
+      let htmlKartu = "";
 
       kandidat.forEach(c => {
         const persen = totSah > 0 ? ((c.suara / totSah) * 100).toFixed(1) : 0;
         const unggul = c.suara > 0 && c.suara === maxSuara;
-        const borderClass = unggul ? 'border-emerald-400 ring-2 ring-emerald-500/10' : 'border-slate-200/80';
-        const badgeUnggul = unggul ? '<span class="absolute top-4 right-4 bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full">Unggul Sementara</span>' : '';
+        const kelasUnggul = unggul ? "card kandidat-card unggul" : "card kandidat-card";
+        const badge = unggul ? '<span class="badge-unggul">Unggul Sementara</span>' : "";
 
-        htmlKartu += '<div class="bg-white rounded-2xl p-6 border ' + borderClass + ' shadow-soft relative">' +
-          badgeUnggul +
-          '<div class="flex items-center gap-3.5 mb-4">' +
-            '<div class="w-12 h-12 rounded-xl text-white font-extrabold text-lg flex items-center justify-center shadow-sm" style="background-color:' + c.warna + '">' + c.no + '</div>' +
+        htmlKartu += '<div class="' + kelasUnggul + '">' +
+          badge +
+          '<div class="kandidat-head">' +
+            '<div class="no-urut" style="background:' + c.warna + '">' + c.no + '</div>' +
             '<div>' +
-              '<p class="text-xs font-semibold text-slate-400 uppercase">Nomor Urut ' + c.no + '</p>' +
-              '<h3 class="text-lg font-bold text-slate-900">' + c.nama + '</h3>' +
+              '<div class="stat-label">Nomor Urut ' + c.no + '</div>' +
+              '<h3 style="font-size:18px; font-weight:700;">' + c.nama + '</h3>' +
             '</div>' +
           '</div>' +
-          '<div class="flex justify-between items-end mb-2">' +
+          '<div class="kandidat-score">' +
             '<div>' +
-              '<p class="text-2xl font-extrabold text-slate-900">' + c.suara.toLocaleString('id-ID') + '</p>' +
-              '<p class="text-xs text-slate-500">Total Suara</p>' +
+              '<div style="font-size:26px; font-weight:800;">' + c.suara.toLocaleString("id-ID") + '</div>' +
+              '<div class="stat-sub">Total Suara</div>' +
             '</div>' +
-            '<span class="text-xl font-bold" style="color:' + c.warna + '">' + persen + '%</span>' +
+            '<div style="font-size:20px; font-weight:800; color:' + c.warna + '">' + persen + '%</div>' +
           '</div>' +
-          '<div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">' +
-            '<div class="h-2.5 rounded-full transition-all duration-500" style="width:' + persen + '%; background-color:' + c.warna + '"></div>' +
+          '<div class="progress-bg">' +
+            '<div class="progress-fill" style="width:' + persen + '%; background:' + c.warna + '"></div>' +
           '</div>' +
         '</div>';
       });
 
-      grid.innerHTML = htmlKartu;
+      document.getElementById("kandidat-grid").innerHTML = htmlKartu;
       updateGrafik(kandidat);
     }
 
     function updateGrafik(kandidat) {
-      if (typeof Chart === 'undefined') return;
-      const ctx = document.getElementById('chartSuara').getContext('2d');
-      const labels = kandidat.map(k => k.no + ' - ' + k.nama);
+      if (typeof Chart === "undefined") return;
+      const ctx = document.getElementById("chartSuara").getContext("2d");
+      const labels = kandidat.map(k => k.no + " - " + k.nama);
       const values = kandidat.map(k => k.suara);
       const colors = kandidat.map(k => k.warna);
 
@@ -296,7 +387,7 @@
         chartObj.update();
       } else {
         chartObj = new Chart(ctx, {
-          type: 'bar',
+          type: "bar",
           data: {
             labels: labels,
             datasets: [{ data: values, backgroundColor: colors, borderRadius: 8, barThickness: 48 }]
@@ -306,7 +397,7 @@
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
             scales: {
-              y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+              y: { beginAtZero: true, grid: { color: "#f1f5f9" } },
               x: { grid: { display: false } }
             }
           }
@@ -315,14 +406,14 @@
     }
 
     function tampilkanError(pesan) {
-      const box = document.getElementById('alert-box');
+      const box = document.getElementById("alert-box");
       box.innerText = pesan;
-      box.classList.remove('hidden');
-      document.getElementById('status-update').innerText = 'Terputus';
+      box.style.display = "block";
+      document.getElementById("status-update").innerText = "Terputus";
     }
 
     function sembunyikanError() {
-      document.getElementById('alert-box').classList.add('hidden');
+      document.getElementById("alert-box").style.display = "none";
     }
 
     window.onload = () => {
