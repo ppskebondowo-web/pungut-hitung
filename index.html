@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Real Count Pilkades Kebondowo 2026</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <script src="https://tailwindcss.com"></script>
   <script src="https://jsdelivr.net"></script>
@@ -80,6 +82,7 @@
         <canvas id="chartSuara"></canvas>
       </div>
     </div>
+
     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-hidden">
       <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
         <div>
@@ -117,9 +120,9 @@
       Panitia Pemilihan Kepala Desa Kebondowo 2026 • Sistem Informasi Rekapitulasi Suara
     </div>
   </footer>
-
   <script>
-    const URL_WEB_APP = "https://google.com";
+    const SCRIPT_ID = "AKfycbze81XGwSjPh_t9f_XKtmafs1m7Vw7r-0-x_cV--WS4uQ1iHEwnhdPWtmGGxTbxpAUtGA";
+    const URL_WEB_APP = "https://google.com" + SCRIPT_ID + "/exec";
 
     const NAMA_CALON = {
       c1: "Calon 01",
@@ -157,13 +160,14 @@
         }
       };
 
-      script.src = `${URL_WEB_APP}?prefix=${callbackName}`;
+      script.src = URL_WEB_APP + "?prefix=" + callbackName;
       script.onerror = () => {
         cleanup();
         tampilkanError("Gagal memuat data dari Google Apps Script.");
       };
       document.body.appendChild(script);
     }
+
     function prosesDanRender(rows) {
       document.getElementById('th-c1').innerText = NAMA_CALON.c1;
       document.getElementById('th-c2').innerText = NAMA_CALON.c2;
@@ -178,7 +182,7 @@
 
       rows.forEach((r, idx) => {
         const no = r[0] || (idx + 1);
-        const namaTPS = r[1] ? r[1] : `TPS ${String(idx + 1).padStart(2, '0')}`;
+        const namaTPS = r[1] ? r[1] : "TPS " + String(idx + 1).padStart(2, '0');
         const dpt = Number(r[4]) || 0;
         const hadir = Number(r[7]) || 0;
         const sah = Number(r[12]) || 0;
@@ -280,6 +284,7 @@
     }
 
     function updateGrafik(kandidat) {
+      if (typeof Chart === 'undefined') return;
       const ctx = document.getElementById('chartSuara').getContext('2d');
       const labels = kandidat.map(k => k.no + ' - ' + k.nama);
       const values = kandidat.map(k => k.suara);
