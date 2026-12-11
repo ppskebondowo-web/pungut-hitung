@@ -366,7 +366,7 @@ window.onload = () => {
 // =========================================================================
 // DAFTAR PUTAR MUSIK (SESUAIKAN JUDUL & NAMA FILE MP3 DI GITHUB ANDA)
 // =========================================================================
-const BASE_AUDIO_URL = ["https:/", "ppskebondowo-web.github.io", "pungut-hitung"].join("/") + "/";
+const BASE_AUDIO_URL = "./";
 
 const DAFTAR_LAGU = [
   { judul: "1. Aku, Kamu dan Samudra", file: "Aku_Kamu_dan_Samudra.mp3" },
