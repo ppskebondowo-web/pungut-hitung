@@ -3,15 +3,11 @@ const SCRIPT_ID = "AKfycbze81XGwSjPh_t9f_XKtmafs1m7Vw7r-0-x_cV--WS4uQ1iHEwnhdPWt
 const HOST_GAS = "script" + "." + "google" + "." + "com";
 const URL_WEB_APP = ["https:/", HOST_GAS, "macros", "s", SCRIPT_ID, "exec"].join("/");
 
-// =========================================================================
-// SESUAIKAN NAMA & NAMA FILE FOTO CALON DI REPOSITORI GITHUB ANDA
-// =========================================================================
 const DATA_CALON = {
   c1: { nama: "ERANI WIDAYANTI, S.Pd.", foto: "calon1.jpg" },
   c2: { nama: "MUTAKIM", foto: "calon2.jpg" },
   c3: { nama: "SUPRIYONO, SE", foto: "calon3.jpg" }
 };
-// =========================================================================
 
 let chartObj = null;
 let dataSemuaTPS = [];
@@ -196,131 +192,3 @@ function prosesDanRender(rows) {
   document.getElementById("sebaran-grid").innerHTML = htmlSebaran;
   updateGrafik(kandidat);
 }
-
-function bukaModalTPS(idx) {
-  const r = dataSemuaTPS[idx];
-  if (!r) return;
-
-  const namaTPS = r[1] ? r[1] : "TPS " + String(idx + 1).padStart(3, "0");
-  const dptL = Number(r[2]) || 0;
-  const dptP = Number(r[3]) || 0;
-  const dptJml = Number(r[4]) || 0;
-  const phpL = Number(r[5]) || 0;
-  const phpP = Number(r[6]) || 0;
-  const phpJml = Number(r[7]) || 0;
-  const ssTerima = Number(r[8]) || 0;
-  const ssRusak = Number(r[9]) || 0;
-  const ssSisa = Number(r[10]) || 0;
-  const ssPakai = Number(r[11]) || 0;
-  const sah = Number(r[12]) || 0;
-  const tidakSah = Number(r[13]) || 0;
-  const totalSuara = Number(r[14]) || 0;
-  const c1 = Number(r[15]) || 0;
-  const c2 = Number(r[16]) || 0;
-  const c3 = Number(r[17]) || 0;
-
-  document.getElementById("modal-judul").innerText = "Rincian Data " + namaTPS;
-  document.getElementById("modal-waktu").innerText = "Waktu Input: " + formatWaktu(r[18]);
-
-  const persenC1 = sah > 0 ? ((c1 / sah) * 100).toFixed(1) : 0;
-  const persenC2 = sah > 0 ? ((c2 / sah) * 100).toFixed(1) : 0;
-  const persenC3 = sah > 0 ? ((c3 / sah) * 100).toFixed(1) : 0;
-
-  const konten =
-    '<div>' +
-      '<div class="modal-section-title">Perolehan Suara Calon</div>' +
-      '<div class="calon-mini-row" style="border-left: 4px solid #059669;">' +
-        '<div><strong style="font-size:14px;">01. ' + DATA_CALON.c1.nama + '</strong></div>' +
-        '<div style="text-align:right;"><strong style="font-size:16px; color:#059669;">' + c1.toLocaleString("id-ID") + '</strong> <small style="color:#64748b;">(' + persenC1 + '%)</small></div>' +
-      '</div>' +
-      '<div class="calon-mini-row" style="border-left: 4px solid #0284c7;">' +
-        '<div><strong style="font-size:14px;">02. ' + DATA_CALON.c2.nama + '</strong></div>' +
-        '<div style="text-align:right;"><strong style="font-size:16px; color:#0284c7;">' + c2.toLocaleString("id-ID") + '</strong> <small style="color:#64748b;">(' + persenC2 + '%)</small></div>' +
-      '</div>' +
-      '<div class="calon-mini-row" style="border-left: 4px solid #d97706;">' +
-        '<div><strong style="font-size:14px;">03. ' + DATA_CALON.c3.nama + '</strong></div>' +
-        '<div style="text-align:right;"><strong style="font-size:16px; color:#d97706;">' + c3.toLocaleString("id-ID") + '</strong> <small style="color:#64748b;">(' + persenC3 + '%)</small></div>' +
-      '</div>' +
-    '</div>' +
-    '<div>' +
-      '<div class="modal-section-title">Data Pemilih (DPT &amp; Pengguna Hak Pilih)</div>' +
-      '<div class="detail-grid">' +
-        '<div class="detail-item"><span>DPT Laki-laki</span><strong>' + dptL.toLocaleString("id-ID") + '</strong></div>' +
-        '<div class="detail-item"><span>DPT Perempuan</span><strong>' + dptP.toLocaleString("id-ID") + '</strong></div>' +
-        '<div class="detail-item"><span>Jumlah DPT</span><strong>' + dptJml.toLocaleString("id-ID") + '</strong></div>' +
-        '<div class="detail-item"><span>Pengguna Hak Pilih (L)</span><strong>' + phpL.toLocaleString("id-ID") + '</strong></div>' +
-        '<div class="detail-item"><span>Pengguna Hak Pilih (P)</span><strong>' + phpP.toLocaleString("id-ID") + '</strong></div>' +
-        '<div class="detail-item"><span>Jumlah Pengguna Hak Pilih</span><strong>' + phpJml.toLocaleString("id-ID") + '</strong></div>' +
-      '</div>' +
-    '</div>' +
-    '<div>' +
-      '<div class="modal-section-title">Penggunaan Surat Suara &amp; Klasifikasi Suara</div>' +
-      '<div class="detail-grid">' +
-        '<div class="detail-item"><span>Surat Suara Diterima</span><strong>' + ssTerima.toLocaleString("id-ID") + '</strong></div>' +
-        '<div class="detail-item"><span>Surat Suara Rusak</span><strong>' + ssRusak.toLocaleString("id-ID") + '</strong></div>' +
-        '<div class="detail-item"><span>Tidak Terpakai</span><strong>' + ssSisa.toLocaleString("id-ID") + '</strong></div>' +
-        '<div class="detail-item"><span>Surat Suara Digunakan</span><strong>' + ssPakai.toLocaleString("id-ID") + '</strong></div>' +
-        '<div class="detail-item"><span>Suara Sah</span><strong style="color:#059669;">' + sah.toLocaleString("id-ID") + '</strong></div>' +
-        '<div class="detail-item"><span>Suara Tidak Sah</span><strong style="color:#e11d48;">' + tidakSah.toLocaleString("id-ID") + '</strong></div>' +
-        '<div class="detail-item"><span>Suara Sah &amp; Tidak Sah</span><strong>' + totalSuara.toLocaleString("id-ID") + '</strong></div>' +
-      '</div>' +
-    '</div>';
-
-  document.getElementById("modal-konten").innerHTML = konten;
-  document.getElementById("modal-tps").classList.add("open");
-}
-
-function tutupModal() {
-  document.getElementById("modal-tps").classList.remove("open");
-}
-
-function tutupModalLuar(e) {
-  if (e.target.id === "modal-tps") tutupModal();
-}
-
-function updateGrafik(kandidat) {
-  if (typeof Chart === "undefined") return;
-  const ctx = document.getElementById("chartSuara").getContext("2d");
-  const labels = kandidat.map(k => k.no + " - " + k.nama);
-  const values = kandidat.map(k => k.suara);
-  const colors = kandidat.map(k => k.warna);
-
-  if (chartObj) {
-    chartObj.data.labels = labels;
-    chartObj.data.datasets[0].data = values;
-    chartObj.update();
-  } else {
-    chartObj = new Chart(ctx, {
-      type: "bar",
-      data: {
-        labels: labels,
-        datasets: [{ data: values, backgroundColor: colors, borderRadius: 8, barThickness: 48 }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
-        scales: {
-          y: { beginAtZero: true, grid: { color: "#f1f5f9" } },
-          x: { grid: { display: false } }
-        }
-      }
-    });
-  }
-}
-
-function tampilkanError(pesan) {
-  const box = document.getElementById("alert-box");
-  box.innerText = pesan;
-  box.style.display = "block";
-  document.getElementById("status-update").innerText = "Terputus";
-}
-
-function sembunyikanError() {
-  document.getElementById("alert-box").style.display = "none";
-}
-
-window.onload = () => {
-  muatData();
-  setInterval(() => muatData(), 15000);
-};
