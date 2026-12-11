@@ -407,11 +407,15 @@ function toggleMusik() {
   if (!audio) return;
 
   if (audio.paused) {
+    if (!audio.src || audio.src === window.location.href) {
+      audio.src = DAFTAR_LAGU[indexLaguAktif].file;
+    }
     audio.play().then(() => {
       box.classList.add("playing");
       ikon.textContent = "⏸️";
-    }).catch(() => {
-      tampilkanError("File audio '" + DAFTAR_LAGU[indexLaguAktif].file + "' belum tersedia.");
+    }).catch(err => {
+      console.error("Audio error:", err);
+      alert("Gagal memutar lagu: " + DAFTAR_LAGU[indexLaguAktif].file + ". Pastikan browser mengizinkan audio atau lakukan Ctrl+F5.");
     });
   } else {
     audio.pause();
@@ -427,16 +431,17 @@ function pilihLagu(idx) {
   indexLaguAktif = Number(idx);
 
   audio.src = DAFTAR_LAGU[indexLaguAktif].file;
+  audio.load();
   audio.play().then(() => {
-    sembunyikanError();
     box.classList.add("playing");
     ikon.textContent = "⏸️";
-  }).catch(() => {
+  }).catch(err => {
     box.classList.remove("playing");
     ikon.textContent = "▶️";
-    tampilkanError("File audio '" + DAFTAR_LAGU[indexLaguAktif].file + "' belum tersedia.");
+    console.error("Audio error:", err);
   });
 }
+
 
 function laguBerikutnya() {
   const nextIdx = (indexLaguAktif + 1) % DAFTAR_LAGU.length;
