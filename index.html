@@ -22,6 +22,17 @@
       </div>
       <div class="header-actions">
         <span id="status-update" class="badge-status">Menghubungkan...</span>
+        
+        <!-- Pemutar Musik & Playlist -->
+        <div class="music-player-box">
+          <audio id="bg-music" preload="auto"></audio>
+          <button onclick="toggleMusik()" id="btn-musik" class="btn-music" title="Putar / Jeda">
+            <span id="icon-musik">▶️</span>
+          </button>
+          <select id="playlist-select" class="music-select" onchange="pilihLagu(this.value)" title="Pilih Lagu"></select>
+          <button onclick="laguBerikutnya()" class="btn-music-next" title="Lagu Berikutnya">⏭️</button>
+        </div>
+
         <button onclick="muatData(true)" class="btn-refresh">
           <span id="icon-refresh">↻</span> Refresh
         </button>
