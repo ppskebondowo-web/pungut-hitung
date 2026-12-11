@@ -376,7 +376,6 @@ const DAFTAR_LAGU = [
   { judul: "7. Berita Cuaca", file: "Berita_Cuaca.mp3" }
 ];
 
-
 let indexLaguAktif = 0;
 
 function inisialisasiPlaylist() {
